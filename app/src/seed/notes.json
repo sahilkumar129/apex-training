@@ -1,0 +1,32 @@
+[
+  {
+    "id": "rule-response",
+    "kind": "rule",
+    "title": "Response decides, not dates",
+    "body": "Move to the next step when the current one is solid and the body settles by the next morning.",
+    "tags": [
+      "progress"
+    ],
+    "date": "2026-10-05"
+  },
+  {
+    "id": "decision-locomotion",
+    "kind": "decision",
+    "title": "Learn each walk alone first",
+    "body": "Then link two, improvise with the ones you know, and play freely.",
+    "tags": [
+      "locomotion"
+    ],
+    "date": "2026-10-05"
+  },
+  {
+    "id": "learning-skill",
+    "kind": "learning",
+    "title": "Short and frequent works for skill",
+    "body": "Ten relaxed minutes of juggling, three times a week, beats one long session.",
+    "tags": [
+      "coordination"
+    ],
+    "date": "2026-10-12"
+  }
+]

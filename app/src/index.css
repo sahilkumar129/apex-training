@@ -1,0 +1,386 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Color: existing tokens (unchanged values) ---- */
+  --bg: #0a0a0a;
+  --surface: #171717;            /* elevation 1: raised */
+  --surface-2: #1f1f1f;          /* elevation 2: overlay / pressed / selected */
+  --border: #2a2a2a;             /* decorative hairline only */
+  --text: #f2f2f0;
+  --muted: #94948f;              /* = --text-3 (kept for existing call sites) */
+  /* Accent is reserved: primary action, active/in-progress state, live rest timer,
+     bests and completion checks, focus ring, primary chart series. Never links or secondary toggles. */
+  --accent: #c8f542;
+  --accent-dim: #9bc41f;
+  --pain-green: #3dd68c;
+  --pain-yellow: #f5c542;
+  --pain-red: #f55442;
+
+  /* ---- Safe areas ---- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* ---- Color: additions ---- */
+  --bg-live: #000000;            /* OLED true black, the session screen only (owner decision) */
+  --surface-3: #292929;          /* elevation 3: quiet buttons, selected segments, chart tracks */
+  --scrim: rgb(0 0 0 / 0.6);
+  --hairline: var(--border);
+  --hairline-strong: #333333;
+  --control-border: #707070;     /* fields, checks and other shapes that need an edge; at least 3:1 up to --surface-2 */
+  --text-2: #b0b0ab;             /* secondary text, 7.22-9.64:1 */
+  --text-3: var(--muted);        /* tertiary, 4.54-6.06:1; never on accent tints */
+  --text-disabled: #757571;      /* disabled labels, still readable; never opacity */
+  --on-accent: #0a0a0a;          /* replaces raw #0a0a0a and text-[var(--bg)] on lime fills */
+  --accent-tint: rgb(200 245 66 / 0.12);
+  --accent-ring: rgb(200 245 66 / 0.55);
+
+  /* Semantic (distinct from pain lights by hue and by shape) */
+  --danger: #ff5c7a;             /* destructive text/outline; defines the currently undefined var(--danger) */
+  --danger-tint: rgb(255 92 122 / 0.12);
+  --warning: #ff9f40;            /* system attention, always with an icon */
+  --warning-tint: rgb(255 159 64 / 0.12);
+  --info: #5cb8ff;               /* offline / syncing */
+  --info-tint: rgb(92 184 255 / 0.12);
+  --success: var(--accent);      /* saved/done shares the completion accent */
+
+  /* Charts. Checked for colour-blind separation and contrast on --surface, in this order. */
+  --area-strength: #3987e5;
+  --area-movement: #d95926;
+  --area-athletic: #199e70;
+  --area-engine: #c98500;
+  --area-recovery: #8a8a86;
+  --chart-a: var(--area-strength);
+  --chart-b: var(--area-movement);
+  --chart-ref: var(--text-3);
+  --chart-grid: var(--border);
+
+  /* ---- Typography ---- */
+  /* Direction A (owner decision, FEEL-06). Direction B keeps today's value: 'DM Sans', system-ui, sans-serif (self-hosted) */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, Roboto, 'Segoe UI', sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, Roboto, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;   /* code/IDs only; numerals use tabular-nums */
+
+  --type-display-xl: 4rem;       /* 64  rest countdown (>= 50px for 20 arcmin at 1 m) */
+  --type-display: 2.5rem;        /* 40  set values, elapsed, duration */
+  --type-title-1: 1.875rem;      /* 30  large titles */
+  --type-title-2: 1.375rem;      /* 22  compact titles, exercise name, "next set" line */
+  --type-headline: 1.0625rem;    /* 17  card titles, buttons */
+  --type-body: 1rem;             /* 16  body, inputs (iOS no-zoom threshold) */
+  --type-callout: 0.9375rem;     /* 15  row secondary */
+  --type-caption: 0.8125rem;     /* 13  meta: floor for mixed-case text */
+  --type-label: 0.75rem;         /* 12  uppercase eyebrows + tab labels only */
+  --tracking-label: 0.06em;
+  --tracking-title: -0.01em;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Spacing (4-pt) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;               /* screen gutter, card padding */
+  --space-5: 20px;
+  --space-6: 24px;               /* section gap */
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 8px;              /* chips, small fields */
+  --radius-md: 12px;             /* buttons, steppers, segmented */
+  --radius-lg: 16px;             /* cards */
+  --radius-sheet: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Hit areas ---- */
+  --hit-min: 44px;               /* anything tappable */
+  --hit-comfort: 52px;           /* primary actions, stepper +/- */
+  --hit-row: 56px;               /* list rows, set rows, tab bar */
+
+  /* ---- Elevation (tone only, no outlines and no shadows) ---- */
+  --elev-0-bg: var(--bg);
+  --elev-1-bg: var(--surface);
+  --elev-1-line: var(--hairline);
+  --elev-2-bg: var(--surface-2);
+  --elev-2-line: var(--hairline-strong);
+  --elev-3-bg: var(--surface-3);
+  --elev-3-line: var(--hairline-strong);
+
+  /* ---- Motion (merged F1 + F2) ---- */
+  --dur-instant: 90ms;           /* press feedback, chip toggle */
+  --dur-fast: 120ms;             /* check fill, row state, toast in */
+  --dur-base: 200ms;             /* push/pop, sheet snap, tab cross-fade, header collapse */
+  --dur-slow: 300ms;             /* modal present/dismiss, sheet present, summary reveal */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);    /* arriving: sheet up, push in */
+  --ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);     /* leaving: dismiss down, pop out */
+  --ease-linear: linear;                             /* timer sweeps only */
+  --dur-pulse: 900ms;            /* rest-over attention pulse (x3 iterations) */
+  --stagger: 40ms;               /* summary reveal step */
+  --i: 0;                        /* reveal-item index; each item sets its own inline */
+
+  /* Rounded numerals for display-size figures (Apple devices); falls back to the display stack */
+  --font-numeric: ui-rounded, 'SF Pro Rounded', var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;             /* --dur-instant kept: opacity/color changes convey state */
+    --dur-pulse: 0ms;
+    --stagger: 0ms;
+  }
+  .rest-sweep { transition: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+/* Live session surface: set data-live on the shell for the session screen */
+[data-live] {
+  --bg: var(--bg-live);
+}
+
+/* Tailwind v4 utilities from tokens */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-hairline: var(--hairline);
+  --color-control: var(--control-border);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-warning-tint: var(--warning-tint);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-pain-green: var(--pain-green);
+  --color-pain-yellow: var(--pain-yellow);
+  --color-pain-red: var(--pain-red);
+  --color-text-disabled: var(--text-disabled);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-accent-tint: var(--accent-tint);
+  --color-info-tint: var(--info-tint);
+  --color-success: var(--success);
+  --color-scrim: var(--scrim);
+
+  --spacing-hit-min: var(--hit-min);
+  --spacing-hit-comfort: var(--hit-comfort);
+  --spacing-hit-row: var(--hit-row);
+
+  --font-display: var(--font-display);
+  --font-numeric: var(--font-numeric);
+  --tracking-title: var(--tracking-title);
+
+  --font-sans: var(--font);
+  --num: var(--mono);
+
+  --text-display-xl: var(--type-display-xl);
+  --text-display-xl--line-height: 1;
+  --text-display: var(--type-display);
+  --text-display--line-height: 1.05;
+  --text-title-1: var(--type-title-1);
+  --text-title-1--line-height: 1.15;
+  --text-title-2: var(--type-title-2);
+  --text-title-2--line-height: 1.2;
+  --text-headline: var(--type-headline);
+  --text-headline--line-height: 1.3;
+  --text-body: var(--type-body);
+  --text-body--line-height: 1.45;
+  --text-callout: var(--type-callout);
+  --text-callout--line-height: 1.35;
+  --text-caption: var(--type-caption);
+  --text-caption--line-height: 1.3;
+  --text-label: var(--type-label);
+  --text-label--line-height: 1.2;
+
+  --radius-chip: var(--radius-sm);
+  --radius-control: var(--radius-md);
+  --radius-card: var(--radius-lg);
+  --radius-sheet: var(--radius-sheet);
+
+  --ease-standard: var(--ease-standard);
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg);         /* was #050505 (FEEL-19) */
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body { overscroll-behavior: none; }
+
+/* Replaces the unlayered rule at index.css:39-44 (Tailwind preflight already sets font: inherit in @layer base) */
+@layer base {
+  button { cursor: pointer; }
+  button, a, label, [role='button'] {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.num { font-variant-numeric: tabular-nums; }
+.label { font-size: var(--type-label); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Pressed feedback (FEEL-14). Skipped for reduced motion via the zeroed duration tokens. */
+button:not(:disabled),
+a[href] {
+  transition: transform var(--dur-instant) var(--ease-standard);
+}
+button:not(:disabled):active,
+a[href]:active {
+  transform: scale(0.98);
+}
+
+/* Screen changes: push slides in from the right, pop from the left, tabs cross-fade.
+   Durations come from the motion tokens, which are zero under reduced motion. */
+@keyframes route-push {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes route-pop {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes route-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.route-push { animation: route-push var(--dur-base) var(--ease-enter); }
+.route-pop { animation: route-pop var(--dur-base) var(--ease-enter); }
+.route-fade { animation: route-fade var(--dur-base) var(--ease-standard); }
+
+@keyframes sheet-in {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.sheet-in { animation: sheet-in var(--dur-slow) var(--ease-enter); }
+
+@keyframes sheet-out {
+  from { transform: none; opacity: 1; }
+  to { transform: translateY(24px); opacity: 0; }
+}
+@keyframes scrim-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scrim-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.sheet-out { animation: sheet-out var(--dur-base) var(--ease-exit) forwards; }
+.scrim-in { animation: scrim-in var(--dur-slow) var(--ease-standard); }
+.scrim-out { animation: scrim-out var(--dur-base) var(--ease-standard) forwards; }
+
+@keyframes toast-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes toast-out {
+  from { transform: none; opacity: 1; }
+  to { transform: translateY(8px); opacity: 0; }
+}
+.toast-in { animation: toast-in var(--dur-fast) var(--ease-enter); }
+.toast-out { animation: toast-out var(--dur-fast) var(--ease-exit) forwards; }
+
+/* A set just completed: the row settles into the done list and the check pops. */
+@keyframes set-done-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes check-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.set-done-in { animation: set-done-in var(--dur-fast) var(--ease-enter); }
+.check-pop { animation: check-pop var(--dur-fast) var(--ease-enter); }
+
+/* Rest is over: pulse the bar's border and tint a few times, never dim the content. */
+@keyframes rest-over-pulse {
+  0%, 100% { border-color: var(--accent); background-color: var(--surface); }
+  50% { border-color: var(--accent-ring); background-color: var(--accent-tint); }
+}
+.rest-over-pulse { animation: rest-over-pulse var(--dur-pulse) var(--ease-standard) 3; }
+
+/* Rest countdown progress: scaleX of the remaining fraction, linear one-second steps. */
+.rest-sweep {
+  transform-origin: left;
+  transition: transform 1s var(--ease-linear);
+}
+
+/* Summary reveal: items step in by --i. */
+@keyframes reveal-item {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.reveal-item {
+  animation: reveal-item var(--dur-slow) var(--ease-enter) both;
+  animation-delay: calc(var(--i) * var(--stagger));
+}
+
+/* Loading placeholder: a static surface block; no looping animation. */
+.skeleton { background: var(--surface); }
+
+.font-numeric { font-family: var(--font-numeric); }
+
+/* Printing the physio report: ink on paper, full length, no app frame. */
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --border: #c8c8c8;
+    --text: #111111;
+    --text-2: #333333;
+    --muted: #555555;
+  }
+  html, body, #root { height: auto; }
+  [data-chrome], [data-chrome] * {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  [data-chrome], [data-chrome] > * { max-width: none !important; border: 0 !important; }
+  .no-print, nav[aria-label='Primary'] { display: none !important; }
+  section, tr { break-inside: avoid; }
+}

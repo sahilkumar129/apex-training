@@ -1,0 +1,8 @@
+# Minimal Supabase CLI config for Apex migrations.
+project_id = "apex-local"
+
+[api]
+enabled = true
+
+[db]
+major_version = 15
